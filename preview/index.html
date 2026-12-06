@@ -47,6 +47,13 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .ly,.ly>div{position:absolute;inset:0;will-change:transform;pointer-events:none}
 .ly img.full{position:absolute;inset:0;width:100%;height:100%}
 .ly img.photo{object-fit:cover}
+/* layered event photo: the garden is toned toward the evening palette, the people keep their original colours */
+.ly img.plate{filter:saturate(.88) brightness(.86) sepia(.1)}
+.dusk{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,47,69,.5) 0%,rgba(28,47,69,.18) 35%,rgba(28,47,69,0) 60%)}
+/* people a little smaller so the whole family sits inside the pillars and the bowls clear the peacocks */
+.ppl{position:absolute;inset:0;transform:scale(.8);transform-origin:50% 60%;will-change:transform}
+/* soft dark glow so a warm card stays readable over warm flowers */
+.band.halo::before{content:"";position:absolute;inset:-14% -9%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(40,18,6,.6),rgba(40,18,6,.3) 60%,rgba(40,18,6,0))}
 .sh-peaks img{filter:drop-shadow(0 -0.4cqh 0.6cqh rgba(0,0,0,.35))}
 .sh-hills img{filter:drop-shadow(0 -0.5cqh 0.8cqh rgba(0,0,0,.38))}
 #front img{filter:drop-shadow(0 0 1.2cqh rgba(0,0,0,.45))}
@@ -161,7 +168,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-const MANIFEST = {"2":{"w":1536,"h":2752,"bands":[{"src":"p2-t0.webp","x":44.466,"y":12.355,"w":11.133,"h":7.994},{"src":"p2-t1.webp","x":36.263,"y":21.003,"w":27.669,"h":2.58},{"src":"p2-t2.webp","x":24.87,"y":24.673,"w":50.456,"h":2.907},{"src":"p2-t3.webp","x":22.917,"y":28.343,"w":54.427,"h":4.215},{"src":"p2-t4.webp","x":27.799,"y":33.031,"w":44.727,"h":4.324},{"src":"p2-t5.webp","x":36.654,"y":37.573,"w":26.823,"h":1.672},{"src":"p2-t6.webp","x":29.036,"y":40.698,"w":41.797,"h":3.27},{"src":"p2-t7.webp","x":19.01,"y":44.586,"w":62.63,"h":1.853},{"src":"p2-t8.webp","x":46.615,"y":46.911,"w":7.031,"h":2.18},{"src":"p2-t9.webp","x":35.482,"y":49.964,"w":29.427,"h":3.27},{"src":"p2-grand-do.webp","x":21.029,"y":53.743,"w":57.943,"h":1.781},{"src":"p2-date-g.webp","x":32.161,"y":72.638,"w":36.719,"h":4.36}]},"3":{"w":1536,"h":2752,"bands":[{"src":"p3-t0.webp","x":37.5,"y":15.371,"w":25.065,"h":2.544},{"src":"p3-t1.webp","x":31.771,"y":18.677,"w":36.654,"h":5.378},{"src":"p3-t2.webp","x":24.349,"y":25.0,"w":51.302,"h":16.497},{"src":"p3-t3.webp","x":24.349,"y":43.096,"w":51.302,"h":17.587},{"src":"p3-t4.webp","x":24.349,"y":62.137,"w":51.302,"h":16.533}]},"3h":{"w":1536,"h":2752,"bands":[{"src":"p3-t2.webp","x":29,"y":15.5,"w":42,"h":13.6}]},"3m":{"w":1536,"h":2752,"bands":[{"src":"p3-t3.webp","x":29,"y":15.5,"w":42,"h":14.5}]},"3b":{"w":1536,"h":2752,"bands":[{"src":"p3-t4.webp","x":29,"y":15.5,"w":42,"h":13.6}]},"4":{"w":1536,"h":2752,"bands":[{"src":"p4-t0.webp","x":29.362,"y":18.314,"w":41.211,"h":4.542},{"src":"p4-t1.webp","x":21.224,"y":22.638,"w":55.859,"h":10.938},{"src":"p4-t2.webp","x":20.182,"y":32.994,"w":59.505,"h":3.488},{"src":"p4-t3.webp","x":35.026,"y":35.828,"w":29.883,"h":3.561},{"src":"p4-directions.webp","x":34.18,"y":39.535,"w":31.641,"h":4.615}]},"5":{"w":1536,"h":2752,"bands":[{"src":"p5-t0.webp","x":33.464,"y":28.488,"w":32.943,"h":5.669},{"src":"p5-t1.webp","x":18.034,"y":35.756,"w":63.932,"h":3.561},{"src":"p5-t2.webp","x":23.112,"y":38.19,"w":53.711,"h":3.525},{"src":"p5-t3.webp","x":33.854,"y":40.661,"w":32.227,"h":3.161},{"src":"p5-t4.webp","x":29.948,"y":44.222,"w":40.104,"h":6.068},{"src":"p5-t5.webp","x":23.112,"y":50.836,"w":53.841,"h":4.578},{"src":"p5-t6.webp","x":30.99,"y":54.724,"w":38.151,"h":3.888},{"src":"p5-phones.webp","x":36.914,"y":59.302,"w":26.237,"h":4.07}]}};
+const MANIFEST = {"2":{"w":1536,"h":2752,"bands":[{"src":"p2-t0.webp","x":44.466,"y":12.355,"w":11.133,"h":7.994},{"src":"p2-t1.webp","x":36.263,"y":21.003,"w":27.669,"h":2.58},{"src":"p2-t2.webp","x":24.87,"y":24.673,"w":50.456,"h":2.907},{"src":"p2-t3.webp","x":22.917,"y":28.343,"w":54.427,"h":4.215},{"src":"p2-t4.webp","x":27.799,"y":33.031,"w":44.727,"h":4.324},{"src":"p2-t5.webp","x":36.654,"y":37.573,"w":26.823,"h":1.672},{"src":"p2-t6.webp","x":29.036,"y":40.698,"w":41.797,"h":3.27},{"src":"p2-t7.webp","x":19.01,"y":44.586,"w":62.63,"h":1.853},{"src":"p2-t8.webp","x":46.615,"y":46.911,"w":7.031,"h":2.18},{"src":"p2-t9.webp","x":35.482,"y":49.964,"w":29.427,"h":3.27},{"src":"p2-grand-do.webp","x":21.029,"y":53.743,"w":57.943,"h":1.781},{"src":"p2-date-g.webp","x":32.161,"y":72.638,"w":36.719,"h":4.36}]},"3":{"w":1536,"h":2752,"bands":[{"src":"p3-t0.webp","x":37.5,"y":15.371,"w":25.065,"h":2.544},{"src":"p3-t1.webp","x":31.771,"y":18.677,"w":36.654,"h":5.378},{"src":"p3-t2.webp","x":24.349,"y":25.0,"w":51.302,"h":16.497},{"src":"p3-t3.webp","x":24.349,"y":43.096,"w":51.302,"h":17.587},{"src":"p3-t4.webp","x":24.349,"y":62.137,"w":51.302,"h":16.533}]},"3h":{"w":1536,"h":2752,"bands":[{"src":"p3-t2.webp","x":27,"y":18.5,"w":46,"h":14.8,"halo":1}]},"3m":{"w":1536,"h":2752,"bands":[{"src":"p3-t3.webp","x":29,"y":15.5,"w":42,"h":14.5}]},"3b":{"w":1536,"h":2752,"bands":[{"src":"p3-t4.webp","x":29,"y":15.5,"w":42,"h":13.6}]},"4":{"w":1536,"h":2752,"bands":[{"src":"p4-t0.webp","x":29.362,"y":18.314,"w":41.211,"h":4.542},{"src":"p4-t1.webp","x":21.224,"y":22.638,"w":55.859,"h":10.938},{"src":"p4-t2.webp","x":20.182,"y":32.994,"w":59.505,"h":3.488},{"src":"p4-t3.webp","x":35.026,"y":35.828,"w":29.883,"h":3.561},{"src":"p4-directions.webp","x":34.18,"y":39.535,"w":31.641,"h":4.615}]},"5":{"w":1536,"h":2752,"bands":[{"src":"p5-t0.webp","x":33.464,"y":28.488,"w":32.943,"h":5.669},{"src":"p5-t1.webp","x":18.034,"y":35.756,"w":63.932,"h":3.561},{"src":"p5-t2.webp","x":23.112,"y":38.19,"w":53.711,"h":3.525},{"src":"p5-t3.webp","x":33.854,"y":40.661,"w":32.227,"h":3.161},{"src":"p5-t4.webp","x":29.948,"y":44.222,"w":40.104,"h":6.068},{"src":"p5-t5.webp","x":23.112,"y":50.836,"w":53.841,"h":4.578},{"src":"p5-t6.webp","x":30.99,"y":54.724,"w":38.151,"h":3.888},{"src":"p5-phones.webp","x":36.914,"y":59.302,"w":26.237,"h":4.07}]}};
 const ICON = {
   pin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
   tel: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>'
@@ -170,7 +177,8 @@ const ICON = {
 const PAGES = [
   {n: 2, label: 'Invitation', parallax: true, v: 5, split: true},   /* Gemini's separate mountains + hills layers */   /* v: page 2 sky/scene replaced by Gemini's clean versions */
   /* one page per event: its photo fills the arch, its card sits in the sky above the people */
-  {n: '3h', label: 'Haldi', photo: 'p3-haldi.jpeg', front: 3, cards: true},
+  /* Haldi in layers: Gemini's empty garden behind, the people cut from the original photo in front */
+  {n: '3h', label: 'Haldi', photo: 'p3-haldi-back.webp', people: 'p3-haldi-people.webp', front: 3, cards: true},
   {n: '3m', label: 'Mehndi', photo: 'p3-mehndi.jpeg', front: 3, cards: true},
   {n: '3b', label: 'The Big Day', photo: 'p3-bigday.jpeg', front: 3, cards: true},
   {n: 4, label: 'Venue', parallax: true, v: 5, live: [
@@ -191,7 +199,7 @@ const PAGES = [
     const sec = document.createElement('section');
     sec.className = 'pg'; sec.id = 'pg' + p.n; sec.style.zIndex = 2 + i; sec.setAttribute('aria-label', p.label);
     const pos = b => `left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%`;
-    const bands = m.bands.map((b, k) => `<div class="band" style="${pos(b)}"><img src="../assets/pages/${b.src}?v=4" alt=""></div>`).join('');
+    const bands = m.bands.map((b, k) => `<div class="band${b.halo ? ' halo' : ''}" style="${pos(b)}"><img src="../assets/pages/${b.src}?v=4" alt=""></div>`).join('');
     const live = (p.live || []).map(l => {
       const tag = l.tag || 'div';
       const link = l.href ? ` href="${l.href}" aria-label="${l.label}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}` : '';
@@ -202,7 +210,10 @@ const PAGES = [
     const skyHtml = p.photo ? `<div class="ly pg-sky"><div></div></div>` : p.heroBg
       ? `<div class="ly pg-sky"><div>${H1('1-sky')}</div></div>`
       : `<div class="ly pg-sky"><div><img class="full" src="../assets/pages/p${p.n}-sky.webp?v=${p.v || 4}" alt=""></div></div>`;
-    const sceneHtml = p.photo ? `<div class="ly pg-scene"><div><img class="full photo" src="../assets/pages/${p.photo}" alt="${p.label}"></div></div>`
+    const sceneHtml = p.people
+      ? `<div class="ly pg-scene"><div><img class="full photo plate" src="../assets/pages/${p.photo}" alt=""><div class="dusk"></div>
+           <div class="ppl"><img class="full photo" src="../assets/pages/${p.people}" alt="${p.label}"></div></div></div>`
+      : p.photo ? `<div class="ly pg-scene"><div><img class="full photo" src="../assets/pages/${p.photo}" alt="${p.label}"></div></div>`
       : p.noScene ? `<div class="ly pg-scene"><div></div></div>` : p.heroBg
       ? `<div class="ly sh-scene pg-scene"><div>${H1('2-sun')}${H1('3-peaks')}${H1('4-hills')}</div></div>`
       : p.split
@@ -357,6 +368,11 @@ const PAGES = [
     if (p.parallax) gsap.to(sec.querySelector('.pg-scene'), {yPercent: 2, scale: 1.03, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: st()});
     /* with separate layers, the hills also slide a little more than the mountains behind them */
     if (p.split) gsap.to(sec.querySelector('.pg-hills'), {yPercent: 1.5, ease: 'none', scrollTrigger: st()});
+    /* layered photo: garden drifts back, people come forward, so the page has depth while it holds */
+    if (p.people) {
+      gsap.to(sec.querySelector('.plate'), {scale: 1.04, transformOrigin: '50% 45%', ease: 'none', scrollTrigger: st()});
+      gsap.fromTo(sec.querySelector('.ppl'), {scale: .8, y: 0}, {scale: .83, yPercent: -1.2, ease: 'none', scrollTrigger: st()});
+    }
   });
 })();
 </script>
