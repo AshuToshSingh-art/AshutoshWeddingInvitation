@@ -19,9 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/pages/cover-l.webp?v=4">
-<link rel="preload" as="image" href="assets/pages/cover-r.webp?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Norican&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/pages/cover-l.webp?v=5">
+<link rel="preload" as="image" href="assets/pages/cover-r.webp?v=5">
 <style>
 :root{--col:min(100vw,480px);--gold:#F3DE9E}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,6 +49,27 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .sheen{position:absolute;inset:1.6% 2.6%;pointer-events:none;z-index:2;transform:translateZ(2px);background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.28) 48%,transparent 60%);
   background-size:250% 100%;animation:sheen 4.5s ease-in-out infinite;mix-blend-mode:soft-light}
 @keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.sheen{display:none}
+/* cover idle fx: each masked to the cover's own pixels (gold names, shloka letters, feather eyes) */
+/* flat layer over the doors (outside the 3D door space, so the swinging doors never hide it) */
+.cover .fxl{position:absolute;left:50%;top:50%;width:min(100cqw,calc(100cqh * 1536 / 2752));aspect-ratio:1536/2752;translate:-50% -50%;pointer-events:none;z-index:3;container-type:size}
+/* live label on the blank Gemini pill (pill: x 577-959, y 1841-1956 of 1536x2752) */
+.taptext{position:absolute;left:37.57%;top:66.9%;width:24.87%;height:4.18%;display:flex;align-items:center;justify-content:center;
+  font:2.1cqh/1 Norican,cursive;-webkit-text-stroke:.015em #8C3226;white-space:nowrap;translate:0 -.035em;color:#8C3226;
+  text-shadow:0 .08cqh 0 rgba(255,238,190,.55),0 -.05cqh 0 rgba(80,30,10,.25)}
+.fx{position:absolute;pointer-events:none;opacity:0}
+.fx i{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fx-shloka{left:29.17%;top:29.07%;width:42.32%;height:4.36%;filter:drop-shadow(0 0 .35cqh rgba(255,196,80,.9))}
+.fx-shloka i{background:#FFE9A8;-webkit-mask-image:url(assets/pages/cover-m-shloka.webp);mask-image:url(assets/pages/cover-m-shloka.webp)}
+.fx-names{left:30.6%;top:44.88%;width:39.06%;height:12.54%;opacity:1}
+.fx-names i{background:linear-gradient(110deg,transparent 42%,rgba(255,250,225,.95) 50%,transparent 58%) 130% 0/300% 100% no-repeat;mix-blend-mode:screen;
+  -webkit-mask-image:url(assets/pages/cover-m-names.webp);mask-image:url(assets/pages/cover-m-names.webp)}
+.fx-eyes{left:3.91%;top:81.76%;width:92.19%;height:15.62%;opacity:1;filter:drop-shadow(0 0 .4cqh rgba(255,214,90,.85))}
+.fx-eyes i{background:radial-gradient(12% 70% at var(--ex,-20%) 50%,rgba(255,236,130,.95),rgba(255,196,60,.55) 50%,transparent 100%);
+  -webkit-mask-image:url(assets/pages/cover-m-eyes.webp);mask-image:url(assets/pages/cover-m-eyes.webp)}
+.seam{position:absolute;left:50%;top:2%;bottom:2%;width:8%;translate:-50% 0;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,200,100,.35) 35%,rgba(255,248,220,1) 50%,rgba(255,200,100,.35) 65%,transparent);
+  -webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
 
 /* ---------- shared stage ---------- */
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;container-type:size;background:#1C2F45}
@@ -147,10 +168,17 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 <div class="cover" id="cover" role="button" tabindex="0" aria-label="Tap to open the invitation">
   <div class="bg"></div>
   <div class="art">
-    <div class="door l" id="doorL"><img src="assets/pages/cover-l.webp?v=4" alt="Invitation cover: Ashutosh and Simran"></div>
-    <div class="door r" id="doorR"><img src="assets/pages/cover-r.webp?v=4" alt=""></div>
+    <div class="door l" id="doorL"><img src="assets/pages/cover-l.webp?v=5" alt="Invitation cover: Ashutosh and Simran"></div>
+    <div class="door r" id="doorR"><img src="assets/pages/cover-r.webp?v=5" alt=""></div>
     <div class="sheen"></div>
+  </div>
+  <div class="fxl">
+    <div class="seam"></div>
+    <div class="fx fx-shloka"><i></i></div>
+    <div class="fx fx-names"><i></i></div>
+    <div class="fx fx-eyes"><i></i></div>
     <div class="tapglow"></div>
+    <div class="taptext" aria-hidden="true">Tap to Open</div>
   </div>
 </div>
 
@@ -309,7 +337,23 @@ const PAGES = [
   gsap.set(inner('sun'), {yPercent: 16});
   gsap.set(['#n1', '#n2'], {clipPath: 'inset(0 100% 0 0)'});
   gsap.set('#dt', {autoAlpha: 0, y: 14});
-  gsap.from('.cover .art', {scale: 1.08, autoAlpha: 0, duration: 1.4, ease: 'power3.out'});
+  gsap.from('.cover .art,.cover .fxl', {scale: 1.08, autoAlpha: 0, duration: 1.4, ease: 'power3.out'});
+
+  /* cover idle: one light wave crosses the card left to right (-10% to 110% in SWEEP s); each effect fires as it passes, then the doors */
+  const SWEEP = 3.6, at = x => (x + 10) / 120 * SWEEP, span = w => w / 120 * SWEEP;
+  const coverIdle = matchMedia('(prefers-reduced-motion: reduce)').matches ? null :
+    gsap.timeline({repeat: -1, delay: 1.6, defaults: {ease: 'none'}})
+      .fromTo('.fx-eyes i', {'--ex': '-15%'}, {'--ex': '115%', duration: SWEEP}, 0)
+      .fromTo('.fx-names i', {backgroundPosition: '127% 0'}, {backgroundPosition: '-27% 0', duration: SWEEP}, 0)
+      .set('.fx-shloka', {opacity: 1}, 0).set('.fx-shloka i', {clipPath: 'inset(-300% 100% -300% -5%)'}, 0)
+      .to('.fx-shloka i', {clipPath: 'inset(-300% -5% -300% -5%)', duration: span(42.3)}, at(29.2))
+      .to('.fx-shloka', {opacity: 0, duration: 1.2, ease: 'sine.inOut'}, SWEEP + .4)
+      .to('#doorL', {rotationY: -7, duration: 1, ease: 'sine.inOut'}, SWEEP + .3)   /* the gate breathes once the wave has passed */
+      .to('#doorR', {rotationY: 7, duration: 1, ease: 'sine.inOut'}, SWEEP + .3)
+      .to('.seam', {opacity: 1, duration: 1, ease: 'sine.inOut'}, SWEEP + .3)
+      .to(['#doorL', '#doorR'], {rotationY: 0, duration: 1.4, ease: 'sine.inOut'}, SWEEP + 1.3)
+      .to('.seam', {opacity: 0, duration: 1.4, ease: 'sine.inOut'}, SWEEP + 1.3)
+      .to({}, {duration: .4}, SWEEP + 2.7);
 
   function intro() {
     gsap.timeline({defaults: {ease: 'power3.out'}, onComplete: idle})
@@ -330,7 +374,8 @@ const PAGES = [
     cover.style.pointerEvents = 'none';
     startMusic();
     gsap.timeline({onComplete: () => { cover.remove(); document.documentElement.classList.remove('locked'); ScrollTrigger.refresh(); swipeHint(); }})
-      .to('.tapglow,.sheen', {autoAlpha: 0, duration: .25})
+      .add(() => coverIdle && coverIdle.kill())
+      .to('.tapglow,.taptext,.sheen,.seam,.fx', {autoAlpha: 0, duration: .25})
       .to('#doorL', {rotationY: -108, duration: 1.9, ease: 'power3.inOut'}, .1)
       .to('#doorR', {rotationY: 108, duration: 1.9, ease: 'power3.inOut'}, .1)
       .to('.cover .art', {scale: 1.12, duration: 1.9, ease: 'power2.in'}, .1)
