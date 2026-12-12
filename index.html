@@ -129,6 +129,15 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .petals-front{position:fixed;top:0;bottom:0;left:50%;width:var(--col);translate:-50% 0;pointer-events:none;z-index:60;overflow:hidden;container-type:size}
 .petal{position:absolute;top:-2cqh;width:1.1cqh;height:1.5cqh;border-radius:0 100% 0 100%;box-shadow:0 .2cqh .3cqh rgba(0,0,0,.25);animation:fall var(--d) linear var(--dl) infinite}
 @keyframes fall{0%{transform:translate(0,-5cqh) rotate(0)}25%{transform:translate(var(--sx),24cqh) rotate(110deg)}50%{transform:translate(0,52cqh) rotate(220deg)}75%{transform:translate(calc(var(--sx)*-1),80cqh) rotate(320deg)}100%{transform:translate(0,110cqh) rotate(430deg)}}
+/* swipe-up hint: appears after 2 s of stillness on any page but the last, hides as soon as you scroll */
+.swipe{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);translate:-50% 0;z-index:90;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:2px;color:#F7E3A3;opacity:0;transition:opacity .6s ease;
+  padding:7px 14px 8px;border-radius:999px;background:rgba(18,30,46,.72);box-shadow:0 0 0 1px rgba(233,180,76,.55),0 4px 12px rgba(0,0,0,.4)}
+.swipe.show{opacity:1}
+.swipe svg{width:22px;height:13px;animation:swipe 1.6s ease-in-out infinite}
+.swipe svg+svg{margin-top:-5px;animation-delay:.15s;opacity:.65}
+.swipe span{font:600 11px/1 'Cormorant Garamond',serif;letter-spacing:.14em;text-transform:uppercase}
+@keyframes swipe{0%,100%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-4px);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.petals,.petals-front{display:none}}
 </style>
 </head>
@@ -146,6 +155,11 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 </div>
 
 <div class="petals-front" id="petalsFront"></div>
+<div class="swipe" id="swipe" aria-hidden="true">
+  <svg viewBox="0 0 22 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 11 3l9 8"/></svg>
+  <svg viewBox="0 0 22 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 11 3l9 8"/></svg>
+  <span>Swipe up</span>
+</div>
 <button class="music" id="music" aria-label="Play or pause music"><i><b></b><b></b><b></b><b></b></i></button>
 <audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
 
@@ -315,7 +329,7 @@ const PAGES = [
   function open() {
     cover.style.pointerEvents = 'none';
     startMusic();
-    gsap.timeline({onComplete: () => { cover.remove(); document.documentElement.classList.remove('locked'); ScrollTrigger.refresh(); }})
+    gsap.timeline({onComplete: () => { cover.remove(); document.documentElement.classList.remove('locked'); ScrollTrigger.refresh(); swipeHint(); }})
       .to('.tapglow,.sheen', {autoAlpha: 0, duration: .25})
       .to('#doorL', {rotationY: -108, duration: 1.9, ease: 'power3.inOut'}, .1)
       .to('#doorR', {rotationY: 108, duration: 1.9, ease: 'power3.inOut'}, .1)
@@ -324,6 +338,19 @@ const PAGES = [
       .to(cover, {autoAlpha: 0, duration: .5}, 1.6)
       .add(intro, .5)
       .add(petals, 2.2);
+  }
+  /* swipe-up hint: shown after 2 s without scrolling, never once the last page has slid in */
+  function swipeHint() {
+    const hint = $('#swipe'), last = $('#pg' + PAGES[PAGES.length - 1].n);
+    let timer;
+    const onLast = () => scrollY >= last.offsetTop - innerHeight * .6;
+    const arm = () => {
+      hint.classList.remove('show');
+      clearTimeout(timer);
+      if (!onLast()) timer = setTimeout(() => { if (!onLast()) hint.classList.add('show'); }, 2000);
+    };
+    addEventListener('scroll', arm, {passive: true});
+    arm();
   }
   cover.addEventListener('click', open, {once: true});
   cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cover.click(); } });
